@@ -283,7 +283,7 @@ try {
   assert.equal(await page.locator('#leaderboard-submit').isDisabled(), true);
   // A duplicate submit event while the first POST is pending must be ignored.
   await page.locator('#leaderboard-form').dispatchEvent('submit');
-  await page.waitForFunction(() => document.querySelector('#leaderboard-status').textContent === '기록을 제출했어요.');
+  await page.waitForFunction(() => document.querySelector('#leaderboard-status').textContent === '기록을 제출했습니다.');
   assert.equal(await page.evaluate(() => window.__fixture.posts), 1);
   assert.equal(await page.evaluate(() => window.__fixture.submitted.school_name), '합성고등학교');
   assert.equal(await page.evaluate(() => window.__fixture.submitted.student_number), '00314');

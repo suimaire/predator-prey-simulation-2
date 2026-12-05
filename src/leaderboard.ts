@@ -7,7 +7,7 @@ import type { SimulationParameters } from './model.ts';
  * 공개 랭킹 자리에 안내 문구만 표시합니다. 시험기간이 끝나면 false로 바꾸기만 하면 됩니다.
  */
 export const RANKING_SUSPENDED: boolean = false;
-export const RANKING_SUSPENDED_MESSAGE = '시험기간에는 랭킹 산정이 중단돼요.';
+export const RANKING_SUSPENDED_MESSAGE = '시험기간에는 랭킹 산정이 중단됩니다.';
 
 export type BoardGroup = 'protector' | 'manipulator';
 export const BOARD_GROUPS: readonly BoardGroup[] = Object.freeze(['protector', 'manipulator']);
@@ -137,7 +137,7 @@ export function validateParticipant(input: Participant): ParticipantValidation {
     return { ok: false, message: `이름은 ${PARTICIPANT_LIMITS.studentName}자 이내로 입력해 주세요.` };
   }
   if (!PARTICIPANT_PATTERN.test(participant.studentNumber) || !PARTICIPANT_PATTERN.test(participant.studentName)) {
-    return { ok: false, message: '한글, 영문, 숫자와 . · - _ ( ) 기호만 사용할 수 있어요.' };
+    return { ok: false, message: '한글, 영문, 숫자와 . · - _ ( ) 기호만 사용할 수 있습니다.' };
   }
   return { ok: true, participant };
 }
@@ -173,7 +173,7 @@ function toHex(buffer: ArrayBuffer): string {
 
 export function subtleCrypto(): SubtleCrypto {
   const subtle = globalThis.crypto?.subtle;
-  if (!subtle) throw new Error('기록을 보낼 수 없어요. https://로 시작하는 주소에서 다시 열어 주세요.');
+  if (!subtle) throw new Error('이 환경에서는 제출 해시를 계산할 수 없습니다. HTTPS 주소에서 열어 주세요.');
   return subtle;
 }
 
@@ -274,7 +274,7 @@ function toRow(submission: LeaderboardSubmission): Record<string, unknown> {
     achieved_at: submission.achievedAt, payload_hash: submission.payloadHash,
   };
 }
-const CONTRACT_ERROR = '기록판의 응답을 읽지 못했어요. 잠시 후 기록판을 새로고침해 주세요.';
+const CONTRACT_ERROR = '기록판 응답 형식이 맞지 않습니다. 서버 준비 상태를 확인한 뒤 다시 시도해 주세요.';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
 function validTimestamp(value: unknown): value is string {
@@ -309,12 +309,12 @@ function toEntry(raw: unknown, boardGroup: BoardGroup, scope: LeaderboardScope, 
 async function describeFailure(response: Response, submission = false): Promise<LeaderboardError> {
   let code: unknown;
   try { code = ((await response.json()) as { code?: unknown })?.code; } catch { /* No raw server details in UI. */ }
-  if (submission && code === '23505') return new LeaderboardError('이미 제출한 기록이에요.');
-  if (submission && code === 'P0001') return new LeaderboardError('짧은 시간에 여러 번 제출했어요. 잠시 기다렸다가 다시 제출해 주세요.');
+  if (submission && code === '23505') return new LeaderboardError('이미 제출한 기록입니다.');
+  if (submission && code === 'P0001') return new LeaderboardError('기록 제출이 너무 잦습니다. 잠시 후 다시 시도해 주세요.');
   if (submission && (code === '22023' || code === '23502')) return new LeaderboardError('학교명을 확인한 뒤 다시 제출해 주세요.');
   return new LeaderboardError(submission
-    ? '기록을 제출하지 못했어요. 잠시 후 다시 제출해 주세요.'
-    : '기록판을 불러오지 못했어요. 잠시 후 기록판을 새로고침해 주세요.');
+    ? '기록을 제출하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+    : '기록판을 불러오지 못했습니다. 서버 준비 상태를 확인하거나 잠시 후 새로고침해 주세요.');
 }
 
 export function createSupabaseLeaderboardTransport(
@@ -333,10 +333,10 @@ export function createSupabaseLeaderboardTransport(
     name: 'supabase',
     async list({ boardGroup = 'protector', scope = 'national', limit = DEFAULT_LEADERBOARD_LIMIT }: LeaderboardQuery = {}): Promise<LeaderboardEntry[]> {
       if (!BOARD_GROUPS.includes(boardGroup) || !LEADERBOARD_SCOPES.includes(scope) || !Number.isInteger(limit) || limit < 1 || limit > 100) {
-        throw new LeaderboardError('기록판 설정을 확인해야 해요. 선생님에게 알려 주세요.');
+        throw new LeaderboardError('기록판 조회 설정이 올바르지 않습니다.');
       }
       // Fail closed when a deployment still overrides the endpoint with the private legacy view.
-      if (!/^[a-zA-Z_][a-zA-Z0-9_]*_public_v2$/u.test(publicView)) throw new LeaderboardError('공개 기록판을 아직 쓸 수 없어요. 선생님에게 알려 주세요.');
+      if (!/^[a-zA-Z_][a-zA-Z0-9_]*_public_v2$/u.test(publicView)) throw new LeaderboardError('공개 기록판 v2 설정이 필요합니다.');
       const collected = new Map<string, LeaderboardEntry>();
       let cursor: LeaderboardEntry | undefined;
       let cutoff: number | undefined;
@@ -386,7 +386,7 @@ export function createSupabaseLeaderboardTransport(
         if (!response.ok) throw await describeFailure(response, true);
       } catch (error) {
         if (error instanceof LeaderboardError) throw error;
-        throw new LeaderboardError('기록을 제출하지 못했어요. 잠시 후 다시 제출해 주세요.');
+        throw new LeaderboardError('기록을 제출하지 못했습니다. 잠시 후 다시 시도해 주세요.');
       }
     },
   };

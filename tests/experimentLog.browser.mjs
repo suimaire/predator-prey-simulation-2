@@ -85,7 +85,7 @@ try {
   await page.locator('#experiment-log').waitFor();
   await freeLayout();
   assert.deepEqual(await page.evaluate(() => window.__rankingMounts), [], 'initial Free Exploration never mounts either ranking surface');
-  assert.match(await page.locator('#experiment-log').textContent(), /아직 기록한 사건이 없어요/u);
+  assert.match(await page.locator('#experiment-log').textContent(), /아직 기록된 사건이 없습니다/u);
   await page.evaluate(() => { window.__originalControls = document.querySelector('.sim-toolbar'); });
 
   await page.locator('#step-button').click();
@@ -218,7 +218,7 @@ try {
   assert.deepEqual(await events(), []);
   assert.deepEqual((await read()).snapshot.interventions, []);
   assert.equal(await page.locator('#experiment-log li').count(), 0);
-  assert.match(await page.locator('#experiment-log').textContent(), /아직 기록한 사건이 없어요/u);
+  assert.match(await page.locator('#experiment-log').textContent(), /아직 기록된 사건이 없습니다/u);
   assert.equal(await page.locator('#population-chart').getAttribute('title'), '');
   assert.deepEqual(errors, []);
   await writeFile(`${output}results.json`, JSON.stringify({ geometry, nutrition, initialRankingMounts: [], freeRankingNodes: await page.locator('.leaderboard-summary, #leaderboard-dialog, #leaderboard-panel').count(), errors }, null, 2));

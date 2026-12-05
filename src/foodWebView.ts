@@ -10,7 +10,7 @@ export function foodWebMarkup(snapshot: SimulationSnapshot, diet: ReturnType<For
     `<span>${source === 'vegetation' ? target === 'fox' ? '식물성 먹이' : '식생' : SPECIES_LABELS[source]} → ${SPECIES_LABELS[target as keyof typeof SPECIES_LABELS]}</span>`));
   return `<div class="food-web-layout"><div class="food-web-chain">${coreMarkup}</div><aside class="fox-card" aria-label="붉은여우 잡식 정보">
     <div class="fox-card-heading"><span>붉은여우 <small>잡식</small></span><strong data-fox-count>${snapshot.agents.fox?.length ?? 0}<small>마리</small></strong></div>
-    <p>토끼와 식물성 먹이를 모두 이용하는 잡식성 소비자예요.</p>${energyMarkup}
+    <p>토끼와 식물성 먹이를 모두 이용하는 잡식성 소비자입니다.</p>${energyMarkup}
     <div class="fox-diet"><h3>최근 ${diet.window} step 섭식 에너지</h3>${dietMarkup}</div>
     </aside></div><div class="food-web-edges" aria-label="먹이에서 소비자로 향하는 연결">${edges.join('')}</div>`;
 }

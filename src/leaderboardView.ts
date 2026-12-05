@@ -31,8 +31,8 @@ export const BOARD_TAB_MARKUP: Readonly<Record<BoardGroup, string>> = Object.fre
 export const SCOPE_LABELS: Readonly<Record<LeaderboardScope, string>> = Object.freeze({ national: '전국', hafs: 'HAFS' });
 
 const BOARD_EMPTY_MESSAGES: Readonly<Record<BoardGroup, string>> = Object.freeze({
-  protector: '아직 올라온 기록이 없어요. 첫 기록을 남겨 보세요.',
-  manipulator: '현재 AI RED TEAM에 올라간 기록이 없어요.',
+  protector: '아직 제출된 기록이 없습니다. 첫 기록을 남겨 보세요.',
+  manipulator: '현재 AI RED TEAM에 올라간 기록이 없습니다.',
 });
 
 const HTML_ESCAPES: Readonly<Record<string, string>> = Object.freeze({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' });
@@ -119,7 +119,7 @@ export function createLeaderboardDialog(): HTMLDialogElement {
             <label for="leaderboard-student-number"><span>학번</span><input id="leaderboard-student-number" maxlength="24" placeholder="예: 10935" autocomplete="off" /></label>
             <label for="leaderboard-name"><span>이름</span><input id="leaderboard-name" maxlength="16" placeholder="예: 박창현" autocomplete="off" /></label>
             <button type="submit" class="challenge-primary" id="leaderboard-submit">이 기록 제출하기</button>
-            <p class="leaderboard-privacy">기록을 제출하면 학교명, 일부를 가린 이름, 점수가 공개됩니다. 학번과 전체 이름은 참가자를 구분하고 기록을 관리하기 위해 서버에 저장하며 공개하지 않습니다. 학교와 학번이 같으면 같은 참가자로 봅니다.</p>
+            <p class="leaderboard-privacy">학교명, 일부 가림 처리된 이름, 점수가 공개 기록판에 표시됩니다. 학번과 전체 이름은 참가자 구분 및 기록 관리를 위해 서버에 저장되지만 공개 기록판에는 표시되지 않습니다. 같은 학교의 같은 학번은 동일 참가자로 처리됩니다.</p>
           </form>
         </section></dialog>`;
   return template.content.firstElementChild as HTMLDialogElement;

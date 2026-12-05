@@ -92,12 +92,12 @@ test('runtime unknown response validation rejects malformed rows rather than pre
   ].map(change => [publicRow(1, change)])];
   for (const raw of invalid) {
     const transport = createSupabaseLeaderboardTransport(config, async () => json(raw));
-    await assert.rejects(transport.list(), /응답을 읽지 못했어요/);
+    await assert.rejects(transport.list(), /응답 형식/);
   }
-  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1)])).list({ scope: 'hafs' }), /응답을 읽지 못했어요/);
-  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1, { school_name: 'HAFS', is_hafs: true })])).list({ scope: 'national' }), /응답을 읽지 못했어요/);
+  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1)])).list({ scope: 'hafs' }), /응답 형식/);
+  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1, { school_name: 'HAFS', is_hafs: true })])).list({ scope: 'national' }), /응답 형식/);
   const transport = createSupabaseLeaderboardTransport(config, async () => json([]));
-  for (const query of [{ scope: 'local' as LeaderboardScope }, { boardGroup: 'hidden' as BoardGroup }, { limit: 0 }, { limit: 2.5 }]) await assert.rejects(transport.list(query), /기록판 설정/);
+  for (const query of [{ scope: 'local' as LeaderboardScope }, { boardGroup: 'hidden' as BoardGroup }, { limit: 0 }, { limit: 2.5 }]) await assert.rejects(transport.list(query), /조회 설정/);
   assert.deepEqual(await transport.list(), []);
 });
 
@@ -130,8 +130,8 @@ test('pagination allows duplicate row IDs from overlap but rejects stalled, inco
   let page = 0;
   const transport = createSupabaseLeaderboardTransport(config, async () => json([[publicRow(1)], [publicRow(1), publicRow(2)], []][page++]));
   assert.equal((await transport.list()).length, 2);
-  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1)])).list(), /응답을 읽지 못했어요/);
-  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(2), publicRow(1)])).list(), /응답을 읽지 못했어요/);
+  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(1)])).list(), /응답 형식/);
+  await assert.rejects(createSupabaseLeaderboardTransport(config, async () => json([publicRow(2), publicRow(1)])).list(), /응답 형식/);
 });
 
 test('competition ranks 1,1,3 use server timestamp including microseconds/timezones and id; detail retains ties', () => {
@@ -148,7 +148,7 @@ test('competition ranks 1,1,3 use server timestamp including microseconds/timezo
 });
 
 test('safe errors distinguish duplicates/school/rate; no raw DB details or legacy fallback', async () => {
-  for (const [code, message] of [['23505', '이미 제출'], ['22023', '학교명'], ['23502', '학교명'], ['P0001', '짧은 시간에 여러 번']]) {
+  for (const [code, message] of [['23505', '이미 제출'], ['22023', '학교명'], ['23502', '학교명'], ['P0001', '너무 잦']]) {
     const transport = createSupabaseLeaderboardTransport(config, async () => json({ code, message: 'PRIVATE', details: 'PRIVATE' }, 400));
     await assert.rejects(transport.submit(await createSubmission(record(), participant)), new RegExp(message));
   }
@@ -157,7 +157,7 @@ test('safe errors distinguish duplicates/school/rate; no raw DB details or legac
   await assert.rejects(failing.list(), error => error instanceof Error && !error.message.includes('PRIVATE'));
   assert.equal(count, 1);
   const old = createSupabaseLeaderboardTransport({ ...config, publicView: 'apex_leaderboard_public' }, async () => { throw Error('should not fetch'); });
-  await assert.rejects(old.list(), /공개 기록판을 아직 쓸 수 없어요/);
+  await assert.rejects(old.list(), /v2 설정/);
 });
 
 test('apikey and actual JWT headers retain their roles; custom table derives v2 view; missing config disables only leaderboard', async () => {

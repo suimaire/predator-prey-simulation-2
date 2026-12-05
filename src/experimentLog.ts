@@ -33,7 +33,7 @@ export class ExperimentLog {
     this.events = events;
     this.eventCount = events.length;
     if (events.length === 0) {
-      this.body.innerHTML = '<p class="experiment-log-empty">아직 기록한 사건이 없어요.<small>종을 넣거나 빼거나, 한 종이 멸종하면 여기에 기록해요.</small></p>';
+      this.body.innerHTML = '<p class="experiment-log-empty">아직 기록된 사건이 없습니다.<small>종 도입, 제거, 멸종 등의 사건이 여기에 기록됩니다.</small></p>';
     } else {
       this.body.innerHTML = `<ol>${[...events].reverse().map(event => `<li><span class="experiment-event-step">Step ${event.step.toLocaleString('ko-KR')}</span><span>${experimentEventLabel(event)}</span></li>`).join('')}</ol>`;
     }
