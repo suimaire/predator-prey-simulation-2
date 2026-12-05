@@ -66,7 +66,7 @@ test('edit action opens the existing modal in start context without clearing the
     assert.equal(ui.context.opener, opener);
     assert.equal(ui.context.parameterIntent, 'edit-and-start-challenge');
     assert.equal(ui.context.parametersDialog.open, true);
-    assert.equal(ui.context.applyParametersButton.textContent, '설정 적용 및 도전 시작');
+    assert.equal(ui.context.applyParametersButton.textContent, '이 조건으로 도전하기');
     assert.equal(ui.context.applyParametersButton.disabled, false);
     ui.context.parameterDraft.value.initialRabbits = 80;
     ui.run('parametersDialog.close()');

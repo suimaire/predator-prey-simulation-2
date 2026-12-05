@@ -68,7 +68,7 @@ interface ParameterDefinition {
 }
 
 const parameterDefinitions: ParameterDefinition[] = [
-  { key: 'gridColumns', label: '격자 크기', description: '열 수에 따라 행 수도 비례해 바뀝니다.', min: 20, max: 48, step: 4, group: 'start', format: 'integer', suffix: '열' },
+  { key: 'gridColumns', label: '격자 크기', description: '열 수에 따라 행 수도 비례해 바뀌어요.', min: 20, max: 48, step: 4, group: 'start', format: 'integer', suffix: '열' },
   { key: 'initialRabbits', label: '초기 토끼 수', description: '실험을 시작할 때 배치할 토끼 수', min: 0, max: 400, step: 2, group: 'rabbit', format: 'integer', suffix: '마리' },
   { key: 'initialWolves', label: '초기 늑대 수', description: '실험을 시작할 때 배치할 늑대 수', min: 0, max: 160, step: 2, group: 'wolf', format: 'integer', suffix: '마리' },
   { key: 'initialForestDensity', label: '초기 숲 밀도', description: '처음 격자에 자란 숲의 평균 정도', min: 0, max: 100, step: 2, group: 'forest', format: 'integer', suffix: '%' },
@@ -77,33 +77,33 @@ const parameterDefinitions: ParameterDefinition[] = [
   { key: 'rabbitMoveProbability', label: '이동 확률', description: '토끼가 숲이 많은 이웃 칸으로 움직일 확률', min: 0, max: 1, step: 0.02, group: 'rabbit', format: 'percent' },
   { key: 'rabbitMoveDistance', label: '이동 거리', description: '한 step에 살펴볼 수 있는 최대 칸 수', min: 1, max: 3, step: 1, group: 'rabbit', format: 'integer', suffix: '칸' },
   { key: 'rabbitBreedProbability', label: '번식 확률', description: '에너지 조건을 만족할 때의 번식 확률', min: 0, max: 0.8, step: 0.01, group: 'rabbit', format: 'percent' },
-  { key: 'rabbitBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도합니다.', min: 2, max: 80, step: 1, group: 'rabbit', format: 'integer' },
+  { key: 'rabbitBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도해요.', min: 2, max: 80, step: 1, group: 'rabbit', format: 'integer' },
   { key: 'rabbitEnergyCost', label: 'step당 에너지 소모', description: '살아 있고 움직이는 데 필요한 에너지', min: 0.1, max: 8, step: 0.05, group: 'rabbit', format: 'decimal' },
   { key: 'rabbitFoodEnergy', label: '식생 섭취 에너지 기준', description: '전달 효율 10%에서 식사 1회로 얻는 모델 에너지', min: 0.5, max: 25, step: 0.5, group: 'rabbit', format: 'decimal' },
-  { key: 'rabbitMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사합니다.', min: 10, max: 240, step: 5, group: 'rabbit', format: 'integer', suffix: 'step' },
+  { key: 'rabbitMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사해요.', min: 10, max: 240, step: 5, group: 'rabbit', format: 'integer', suffix: 'step' },
   { key: 'wolfMoveProbability', label: '이동 확률', description: '주변에 토끼가 없을 때 이동할 확률', min: 0, max: 1, step: 0.02, group: 'wolf', format: 'percent' },
   { key: 'wolfMoveDistance', label: '탐색·이동 거리', description: '한 step에 토끼를 찾을 수 있는 최대 범위', min: 1, max: 4, step: 1, group: 'wolf', format: 'integer', suffix: '칸' },
   { key: 'wolfBreedProbability', label: '번식 확률', description: '에너지 조건을 만족할 때의 번식 확률', min: 0, max: 0.6, step: 0.01, group: 'wolf', format: 'percent' },
-  { key: 'wolfBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도합니다.', min: 4, max: 120, step: 1, group: 'wolf', format: 'integer' },
+  { key: 'wolfBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도해요.', min: 4, max: 120, step: 1, group: 'wolf', format: 'integer' },
   { key: 'wolfEnergyCost', label: 'step당 에너지 소모', description: '사냥하지 못해도 매 step 줄어드는 에너지', min: 0.1, max: 10, step: 0.05, group: 'wolf', format: 'decimal' },
   { key: 'wolfFoodEnergy', label: '토끼 섭취 에너지 기준', description: '전달 효율 10%에서 사냥 1회로 얻는 모델 에너지', min: 1, max: 50, step: 1, group: 'wolf', format: 'integer' },
-  { key: 'wolfMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사합니다.', min: 10, max: 300, step: 5, group: 'wolf', format: 'integer', suffix: 'step' },
-  { key: 'initialTertiary', label: '초기 개체수', description: '늑대보다 적은 수로 시작합니다.', min: 0, max: 40, step: 1, group: 'tertiary', format: 'integer', suffix: '마리' },
+  { key: 'wolfMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사해요.', min: 10, max: 300, step: 5, group: 'wolf', format: 'integer', suffix: 'step' },
+  { key: 'initialTertiary', label: '초기 개체수', description: '늑대보다 적은 수로 시작해요.', min: 0, max: 40, step: 1, group: 'tertiary', format: 'integer', suffix: '마리' },
   { key: 'tertiaryMoveProbability', label: '이동 확률', description: '주변에 늑대가 없을 때 이동할 확률', min: 0, max: 1, step: 0.02, group: 'tertiary', format: 'percent' },
   { key: 'tertiaryMoveDistance', label: '탐색·이동 거리', description: '늑대를 찾을 수 있는 최대 범위', min: 1, max: 5, step: 1, group: 'tertiary', format: 'integer', suffix: '칸' },
   { key: 'tertiaryEnergyCost', label: 'step당 에너지 소모', description: '먹이를 찾지 못해도 사용하는 에너지', min: 0.1, max: 10, step: 0.05, group: 'tertiary', format: 'decimal' },
   { key: 'tertiaryBreedProbability', label: '번식 확률', description: '에너지 조건을 만족할 때의 번식 확률', min: 0, max: 0.3, step: 0.002, group: 'tertiary', format: 'percent' },
-  { key: 'tertiaryBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도합니다.', min: 4, max: 160, step: 1, group: 'tertiary', format: 'integer' },
+  { key: 'tertiaryBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도해요.', min: 4, max: 160, step: 1, group: 'tertiary', format: 'integer' },
   { key: 'tertiaryFoodEnergy', label: '늑대 섭취 에너지 기준', description: '전달 효율 10%에서 사냥 1회로 얻는 모델 에너지', min: 1, max: 80, step: 1, group: 'tertiary', format: 'integer' },
-  { key: 'tertiaryMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사합니다.', min: 10, max: 360, step: 5, group: 'tertiary', format: 'integer', suffix: 'step' },
-  { key: 'initialQuaternary', label: '초기 개체수', description: '먹이사슬에서 가장 적은 수로 시작합니다.', min: 0, max: 20, step: 1, group: 'quaternary', format: 'integer', suffix: '마리' },
+  { key: 'tertiaryMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사해요.', min: 10, max: 360, step: 5, group: 'tertiary', format: 'integer', suffix: 'step' },
+  { key: 'initialQuaternary', label: '초기 개체수', description: '먹이사슬에서 가장 적은 수로 시작해요.', min: 0, max: 20, step: 1, group: 'quaternary', format: 'integer', suffix: '마리' },
   { key: 'quaternaryMoveProbability', label: '이동 확률', description: '주변에 3차 소비자가 없을 때 이동할 확률', min: 0, max: 1, step: 0.02, group: 'quaternary', format: 'percent' },
   { key: 'quaternaryMoveDistance', label: '탐색·이동 거리', description: '3차 소비자를 찾을 수 있는 최대 범위', min: 1, max: 6, step: 1, group: 'quaternary', format: 'integer', suffix: '칸' },
   { key: 'quaternaryEnergyCost', label: 'step당 에너지 소모', description: '먹이를 찾지 못해도 사용하는 에너지', min: 0.1, max: 10, step: 0.05, group: 'quaternary', format: 'decimal' },
   { key: 'quaternaryBreedProbability', label: '번식 확률', description: '에너지 조건을 만족할 때의 번식 확률', min: 0, max: 0.3, step: 0.002, group: 'quaternary', format: 'percent' },
-  { key: 'quaternaryBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도합니다.', min: 4, max: 200, step: 1, group: 'quaternary', format: 'integer' },
+  { key: 'quaternaryBreedEnergy', label: '번식 최소 에너지', description: '이 값 이상일 때만 번식을 시도해요.', min: 4, max: 200, step: 1, group: 'quaternary', format: 'integer' },
   { key: 'quaternaryFoodEnergy', label: '3차 소비자 섭취 에너지 기준', description: '전달 효율 10%에서 사냥 1회로 얻는 모델 에너지', min: 1, max: 100, step: 1, group: 'quaternary', format: 'integer' },
-  { key: 'quaternaryMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사합니다.', min: 10, max: 420, step: 5, group: 'quaternary', format: 'integer', suffix: 'step' },
+  { key: 'quaternaryMaxAge', label: '최대 수명', description: '이 나이에 도달하면 자연사해요.', min: 10, max: 420, step: 5, group: 'quaternary', format: 'integer', suffix: 'step' },
 ];
 
 const groupInfo: Record<ParameterGroup, { title: string; subtitle: string }> = {
@@ -176,7 +176,7 @@ function parameterGroupMarkup(group: ParameterGroup, content?: string): string {
     : [['이동 · 탐색', /Move/], [group === 'rabbit' ? '먹이 · 에너지' : '사냥 · 에너지', /FoodEnergy|EnergyCost/], ['번식', /Breed/], ['사망', /MaxAge/]];
   return `<section class="parameter-detail" id="parameter-panel-${group}" data-parameter-panel="${group}" aria-labelledby="parameter-title-${group}" ${group === 'wolf' ? '' : 'hidden'}>
     <header class="parameter-detail-heading">${groupIconMarkup(group)}<div><h3 id="parameter-title-${group}">${info.title}</h3><p>${info.subtitle}</p></div></header>
-    ${group === 'tertiary' || group === 'quaternary' ? `<p class="inactive-detail-note" id="inactive-note-${group}" hidden>현재 먹이사슬에서 비활성입니다. 공통 환경에서 먹이사슬 단계를 높이면 편집할 수 있습니다.</p>` : ''}
+    ${group === 'tertiary' || group === 'quaternary' ? `<p class="inactive-detail-note" id="inactive-note-${group}" hidden>현재 먹이사슬에서 비활성이에요. 공통 환경에서 먹이사슬 단계를 높이면 편집할 수 있어요.</p>` : ''}
     ${content ?? categories.map(([title, pattern]) => `<section class="parameter-category"><h4>${title}</h4>${parameterMarkup(definitions.filter((definition) => pattern.test(definition.key)))}</section>`).join('')}
   </section>`;
 }
@@ -193,10 +193,10 @@ app.innerHTML = `
     <header class="topbar">
       <div class="header-intro">
         <div class="brand-copy">
-          <nav class="crumbs" aria-label="현재 위치"><a href="https://suimaire.github.io/">과학 수업 포털</a><span aria-hidden="true">/</span><span>통합과학2 · 탐구 02 영양 단계와 생태계 변화</span></nav>
+          <nav class="crumbs" aria-label="현재 위치"><a href="https://suimaire.github.io/">수업 자료실</a><span aria-hidden="true">/</span><span>통합과학2 · 탐구 02 영양 단계와 생태계 변화</span></nav>
           <h1>토끼와 늑대 숲 생태계</h1>
         </div>
-        <p class="header-help"><b>사용 방법</b> <b>실행</b>으로 시작하고, 칸을 누르면 그 칸의 상태가 보여요. 조건은 <b>생태계 설계</b>에서 바꿉니다.</p>
+        <p class="header-help"><b>사용 방법</b> <b>실행</b>으로 시작하고, 칸을 누르면 그 칸의 상태가 보여요. 조건은 <b>생태계 설계</b>에서 바꿔요.</p>
       </div>
 
     </header>
@@ -220,14 +220,14 @@ app.innerHTML = `
                   <div class="population-strip" id="population-strip"></div>
                 </div>
               </section>
-              <div class="canvas-frame"><canvas id="forest-board" tabindex="0" aria-label="격자형 숲 생태계. 칸을 선택하면 상태를 확인할 수 있습니다."></canvas><div class="board-status" id="board-status"><span></span><b>준비됨</b></div><div class="cell-inspector" id="cell-inspector" hidden></div></div>
+              <div class="canvas-frame"><canvas id="forest-board" tabindex="0" aria-label="격자형 숲 생태계. 칸을 선택하면 상태를 확인할 수 있어요."></canvas><div class="board-status" id="board-status"><span></span><b>시작 전</b></div><div class="cell-inspector" id="cell-inspector" hidden></div></div>
               <div class="board-footnote"><span>칸을 클릭하거나 터치해 식생 단계와 개체 에너지를 확인하세요.</span><span><b>공간 규칙</b> 식생과 동물은 함께 존재 · 동물은 한 칸에 한 마리</span></div>
             </section>
           </div>
 
           <div class="simulation-sidebar">
             <aside class="simulation-console" aria-label="Experiment Console" id="simulation-console">
-              <div class="console-heading" id="experiment-heading"><h2>자유 탐구</h2><p>조건을 정해 실행하고, 종을 넣거나 빼면서 생태계가 어떻게 바뀌는지 관찰하세요.</p></div>
+              <div class="console-heading" id="experiment-heading"><h2>자유 탐구</h2><p>조건을 정하고 ‘실행’을 눌러 보세요. 종을 넣거나 빼면 생태계가 어떻게 달라질까요?</p></div>
               <section class="challenge-panel" id="challenge-panel" aria-live="polite" hidden></section>
               <button type="button" class="parameter-entry" id="toggle-parameters" aria-label="생태계 설계" aria-describedby="parameter-entry-hint" aria-haspopup="dialog" aria-controls="parameters-dialog" aria-expanded="false">
                 <span class="parameter-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></span>
@@ -236,7 +236,7 @@ app.innerHTML = `
               </button>
               <section class="intervention-card" id="intervention-card" aria-labelledby="intervention-heading">
                 <h2 id="intervention-heading">생태계 개입</h2>
-                <p>현재 생태계에 종을 도입하거나 제거합니다.</p>
+                <p>현재 생태계에 종을 도입하거나 제거해요.</p>
                 <div class="intervention-actions">
                   <button type="button" data-introduce="fox" aria-haspopup="dialog" aria-controls="intervention-dialog">＋ 붉은여우</button>
                   <button type="button" data-introduce="tertiary" aria-haspopup="dialog" aria-controls="intervention-dialog">＋ 3차 소비자</button>
@@ -260,14 +260,14 @@ app.innerHTML = `
 
         <section class="support-grid" aria-label="도전 안내">              <div class="challenge-copy" id="challenge-description" hidden>
                 <h2>전체 먹이사슬을 가장 오래 유지하세요</h2>
-                <p>식생부터 4차 소비자까지 모든 영양 단계를 유지하는 조건을 탐색합니다. 도전을 시작하면 설정이 잠기며, 어느 한 단계라도 사라지는 순간 기록이 결정됩니다.</p>
-                <small>도전 시드 <b>${APEX_CHALLENGE_CONFIG.seed}</b> · ${APEX_CHALLENGE_CONFIG.simulationVersion} · 같은 조건과 시드에서는 같은 결과가 다시 나옵니다.</small>
+                <p>식생부터 4차 소비자까지 얼마나 오래 공존할 수 있을까요? 도전 중에는 조건을 바꿀 수 없어요. 어느 영양 단계든 하나가 사라지면 기록이 정해져요.</p>
+                <small>도전 시드 <b>${APEX_CHALLENGE_CONFIG.seed}</b> · ${APEX_CHALLENGE_CONFIG.simulationVersion} · 같은 조건과 시드에서는 같은 결과가 다시 나와요.</small>
               </div>
 </section>
         <section class="analysis-grid" aria-label="관찰과 분석">
           <section class="graph-card" id="graph-card">
-            <div class="card-heading"><h2>개체군 변화</h2><span>단추를 누르면 그 선을 숨기거나 다시 보여 줍니다.</span></div>
-            <div class="graph-legend" id="graph-legend" aria-label="그래프 계열 표시 전환"></div>
+            <div class="card-heading"><h2>개체군 변화</h2><span>보고 싶은 선을 골라 보세요. 한 번 더 누르면 선이 사라져요.</span></div>
+            <div class="graph-legend" id="graph-legend" aria-label="그래프 선 보이기 또는 숨기기"></div>
             <canvas id="population-chart" aria-label="시간에 따른 활성 영양 단계와 숲 밀도 그래프"></canvas>
             <div class="graph-foot"><p><span>왼쪽 축: 소비자 개체 수</span><span>오른쪽 축: 숲 평균 밀도</span></p><div id="intervention-log"></div></div>
           </section>
@@ -276,37 +276,37 @@ app.innerHTML = `
 
         <section class="lower-grid">
           <section class="statistics-card"><div class="card-heading"><h2>누적 통계</h2><span>이번 실험 처음부터</span></div><div class="stat-grid" id="stat-grid"></div></section>
-          <section class="learning-card"><div class="card-heading"><h2>모형의 가정과 한계</h2><span class="model-badge">확률적 모형</span></div><ul><li>학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했습니다. 실제 생태계는 대부분 먹이그물입니다.</li><li>영양 단계가 높을수록 이용 가능한 에너지가 제한되는 경향이 있습니다.</li><li><b>10%</b>는 보편 법칙이 아닌 교육적 대표값이며 실제 효율은 생태계와 종에 따라 다릅니다.</li><li>에너지는 실제 Joule 측정치가 아닌 <b>모델 내부 값</b>입니다.</li></ul><p class="model-limit">종 제거 뒤의 변화와 Apex Survival 점수는 실제 생태계의 안정성을 직접 측정하지 않으며, 이 단순화된 모형과 내가 고른 조건에서 나타난 결과입니다.</p></section>
+          <section class="learning-card"><div class="card-heading"><h2>모형의 가정과 한계</h2><span class="model-badge">확률적 모형</span></div><ul><li>학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했어요. 실제 생태계는 대부분 먹이그물이에요.</li><li>영양 단계가 높을수록 이용 가능한 에너지가 제한되는 경향이 있어요.</li><li><b>10%</b>는 보편 법칙이 아닌 교육적 대표값이며 실제 효율은 생태계와 종에 따라 달라요.</li><li>에너지는 실제 Joule 측정치가 아닌 <b>모델 내부 값</b>이에요.</li></ul><p class="model-limit">종 제거 뒤의 변화와 Apex Survival 점수는 실제 생태계의 안정성을 직접 측정하지 않으며, 이 단순화된 모형과 내가 고른 조건에서 나타난 결과예요.</p></section>
         </section>
 
-        <details class="rule-card"><summary><span><b>이 모델은 한 step을 어떻게 계산할까요?</b><small>행동 순서와 에너지 규칙 보기</small></span><i>⌄</i></summary><div class="rule-content"><ol><li><b>식생 성장</b><span>확률에 따라 한 단계 회복</span></li><li><b>토끼 행동</b><span>이동·식생 섭취·번식·사망</span></li><li><b>늑대 행동</b><span>토끼 탐색·사냥·번식·사망</span></li><li><b>상위 소비자</b><span>활성 단계별 동일 규칙 적용</span></li><li><b>기록</b><span>개체수·섭식 에너지·개입 저장</span></li></ol><p>한 번의 섭식에서 먹이의 가용 모델 에너지에 전달 효율을 정확히 한 번 적용합니다. 10%에서 기존 토끼·늑대의 획득량이 유지되며, 효율을 바꾸면 모든 영양 단계의 섭식 획득량이 같은 규칙으로 변합니다.</p></div></details>
+        <details class="rule-card"><summary><span><b>이 모델은 한 step을 어떻게 계산할까요?</b><small>행동 순서와 에너지 규칙 보기</small></span><i>⌄</i></summary><div class="rule-content"><ol><li><b>식생 성장</b><span>확률에 따라 한 단계 회복</span></li><li><b>토끼 행동</b><span>이동·식생 섭취·번식·사망</span></li><li><b>늑대 행동</b><span>토끼 탐색·사냥·번식·사망</span></li><li><b>상위 소비자</b><span>활성 단계별 동일 규칙 적용</span></li><li><b>기록</b><span>개체수, 섭식 에너지, 개입 기록 저장</span></li></ol><p>한 번의 섭식에서 먹이의 가용 모델 에너지에 전달 효율을 정확히 한 번 적용해요. 10%에서 기존 토끼·늑대의 획득량이 유지되며, 효율을 바꾸면 모든 영양 단계의 섭식 획득량이 같은 규칙으로 변해요.</p></div></details>
       </main>
     </div>
 
               <dialog id="parameters-dialog" class="dashboard-dialog parameters-dialog" aria-labelledby="parameters-title" aria-describedby="parameter-edit-note">
                 <div class="dialog-heading panel-title-row"><div><h2 id="parameters-title">생태계 설계</h2></div><button type="button" class="icon-button close-parameters" aria-label="실험 조건 닫기">×</button></div>
                 <p id="parameter-edit-note" class="dialog-notice"></p>
-                <p class="parameter-lock-note" id="parameter-lock-note" hidden>🔒 도전 진행 중에는 설정을 변경할 수 없습니다.</p>
+                <p class="parameter-lock-note" id="parameter-lock-note" hidden>🔒 도전이 끝나면 조건을 바꿀 수 있어요.</p>
                 <div class="parameter-workspace">
                   <section class="initial-ecosystem" aria-labelledby="initial-ecosystem-title">
                     <div class="initial-ecosystem-heading"><h3 id="initial-ecosystem-title">초기 생태계 구성</h3><p>초기값을 조절하고, 생물군을 선택하세요.</p></div>
                     <div class="initial-stages">${initialEcosystemMarkup()}</div>
-                    <p class="initial-hierarchy-note">카드 폭은 영양 단계만 나타냅니다. 밀도(%)와 개체수(마리)는 비교하지 않습니다.</p>
+                    <p class="initial-hierarchy-note">카드 폭은 영양 단계만 나타내요. 밀도(%)와 개체수(마리)는 비교하지 않아요.</p>
                     <button type="button" class="environment-select" data-parameter-section="start" aria-controls="parameter-panel-start" aria-pressed="false"><span><b>공통 환경</b><span class="selection-mark" aria-hidden="true">◀</span></span><small id="environment-summary"></small></button>
                   </section>
                   <div class="parameter-scroll dialog-body" tabindex="0" aria-label="선택한 생물군의 세부 설정">
                     <p class="detail-kicker">선택한 항목의 세부 설정</p>
                     ${parameterGroupMarkup('start', `
                   <section class="special-controls chain-controls">
-                    <label for="food-depth"><span><b>먹이사슬 단계</b><small>활성화할 최고 소비자 단계를 고릅니다.</small></span></label>
+                    <label for="food-depth"><span><b>먹이사슬 단계</b><small>활성화할 최고 소비자 단계를 골라요.</small></span></label>
                     <select id="food-depth"><option value="2">2차 소비자까지 — 기본</option><option value="3">3차 소비자까지</option><option value="4">4차 소비자까지</option></select>
-                    <label class="parameter-control efficiency-control" for="transfer-efficiency"><span class="parameter-heading"><b>에너지 전달 효율</b><output id="transfer-output">10%</output></span><span class="parameter-description">10%는 학습용 대표값이며 생태계와 생물에 따라 달라질 수 있습니다.</span><input id="transfer-efficiency" type="range" min="0.05" max="0.30" step="0.01" value="0.10" /></label>
+                    <label class="parameter-control efficiency-control" for="transfer-efficiency"><span class="parameter-heading"><b>에너지 전달 효율</b><output id="transfer-output">10%</output></span><span class="parameter-description">10%는 학습용 대표값이며 생태계와 생물에 따라 달라질 수 있어요.</span><input id="transfer-efficiency" type="range" min="0.05" max="0.30" step="0.01" value="0.10" /></label>
                   </section>
                   <section class="parameter-category"><h4>공간</h4>${parameterMarkup(parameterDefinitions.filter((definition) => definition.group === 'start'))}</section>
                   <section class="special-controls">
-                    <label class="seed-control" for="seed-input"><span><b id="seed-label">랜덤 시드</b><small id="seed-helper">같은 시드와 설정이면 같은 결과가 다시 나옵니다.</small></span></label>
+                    <label class="seed-control" for="seed-input"><span><b id="seed-label">랜덤 시드</b><small id="seed-helper">같은 시드와 설정이면 같은 결과가 다시 나와요.</small></span></label>
                     <div class="seed-input-row"><input id="seed-input" maxlength="40" value="${initialFreeParameters.seed}" /><button type="button" id="random-seed" aria-label="새 랜덤 시드 만들기">↻</button></div>
-                    <label class="toggle-control" for="toroidal-toggle"><span><b>가장자리 연결 (토로이드)</b><small>오른쪽 끝으로 나간 동물이 왼쪽에서 다시 들어옵니다. 위아래도 같습니다.</small></span><input id="toroidal-toggle" type="checkbox" checked /><i></i></label>
+                    <label class="toggle-control" for="toroidal-toggle"><span><b>가장자리 연결 (토로이드)</b><small>오른쪽 끝으로 나간 동물이 왼쪽에서 다시 들어와요. 위아래도 같아요.</small></span><input id="toroidal-toggle" type="checkbox" checked /><i></i></label>
                   </section>`)}
                   ${parameterGroupMarkup('forest')}
                   ${parameterGroupMarkup('rabbit')}
@@ -613,8 +613,8 @@ function renderChallengePanel(): void {
     ${state.phase === 'over' ? `<p class="challenge-collapse">최초 붕괴 영양 단계 <b>${collapseLabels}</b><span>붕괴 step · ${state.collapseStep}</span></p>` : ''}
 
     <div class="challenge-actions">${state.phase === 'setup' ? setupActions : state.phase === 'active' ? activeActions : overActions}</div>
-      ${state.phase === 'over' ? `<p class="challenge-edit-note">설정을 수정해 새로운 조건으로 도전하거나, 같은 조건을 다시 재현할 수 있습니다.</p><button type="button" class="challenge-secondary submit-record-link" data-open-ranking>기록판 / 이 기록 제출</button>` : ''}
-      ${challengeIsLocked() ? '<span class="challenge-lock">🔒 도전 진행 중에는 설정을 변경할 수 없습니다.</span>' : ''}
+      ${state.phase === 'over' ? `<p class="challenge-edit-note">조건을 바꿔 도전해 보세요. 같은 조건으로 다시 도전해도 좋아요.</p><button type="button" class="challenge-secondary submit-record-link" data-open-ranking>기록판 / 이 기록 제출</button>` : ''}
+      ${challengeIsLocked() ? '<span class="challenge-lock">🔒 도전이 끝나면 조건을 바꿀 수 있어요.</span>' : ''}
       ${challengeMessage ? `<span class="challenge-message${challengeMessage === RANKING_SUSPENDED_MESSAGE ? ' is-info' : ''}">${challengeMessage}</span>` : ''}
 `;
 }
@@ -693,9 +693,9 @@ async function submitFinishedRecord(): Promise<void> {
     rememberParticipant(validation.participant);
     leaderboardSubmitting = false;
     await refreshLeaderboard();
-    leaderboardMessage = '기록을 제출했습니다.';
+    leaderboardMessage = '기록을 제출했어요.';
   } catch (error) {
-    leaderboardMessage = error instanceof Error ? error.message : '기록을 제출하지 못했습니다.';
+    leaderboardMessage = error instanceof Error ? error.message : '기록을 제출하지 못했어요. 잠시 후 다시 제출해 주세요.';
   } finally {
     leaderboardSubmitting = false;
     renderLeaderboardPanel();
@@ -729,12 +729,12 @@ function updateControlAvailability(): void {
   element('#parameter-entry-action').textContent = locked ? '설정 보기' : '설계 열기';
   const prepared = parameterDraft?.prepare(parameters, appMode, state.phase);
   const startsChallenge = parameterIntent === 'edit-and-start-challenge' && appMode === 'apex' && state.phase === 'over';
-  applyParametersButton.textContent = startsChallenge ? '설정 적용 및 도전 시작' : '설정 적용';
+  applyParametersButton.textContent = startsChallenge ? '이 조건으로 도전하기' : '설정 적용';
   applyParametersButton.disabled = prepared?.status !== 'apply' && !(startsChallenge && prepared?.status === 'unchanged');
-  element('#parameter-edit-note').textContent = locked ? '도전 진행 중·일시정지 중에는 읽기 전용입니다.' : startsChallenge ? '설정을 적용하면 새 도전을 시작합니다. 취소하면 종료 결과로 돌아갑니다.' : appMode === 'apex' && state.phase === 'over' ? '다음 도전 설정을 편집합니다. 종료 결과와 숲은 그대로 유지됩니다.' : '설정 적용 시 새 조건으로 한 번 초기화됩니다. 자동 실행하지 않습니다.';
+  element('#parameter-edit-note').textContent = locked ? '잠시 멈춰도 도전이 끝나기 전까지는 조건만 볼 수 있어요.' : startsChallenge ? '이 조건으로 새 도전을 시작해요. 취소하면 지난 결과로 돌아가요.' : appMode === 'apex' && state.phase === 'over' ? '다음 도전 설정을 편집해요. 종료 결과와 숲은 그대로 유지돼요.' : '조건을 적용하면 처음으로 돌아가요. ‘실행’을 눌러 시작하세요.';
   element('#parameter-error').textContent = parameterDraftError;
   element('#seed-label').textContent = appMode === 'apex' ? '도전 시드' : '랜덤 시드';
-  element('#seed-helper').textContent = appMode === 'apex' ? '공정한 비교를 위해 이 도전에서는 고정됩니다.' : '같은 시드와 설정이면 같은 결과가 다시 나옵니다.';
+  element('#seed-helper').textContent = appMode === 'apex' ? '공정한 비교를 위해 이 도전에서는 고정돼요.' : '같은 시드와 설정이면 같은 결과가 다시 나와요.';
   element('#intervention-card').hidden = appMode !== 'free';
 
   if (appMode === 'free') {
@@ -860,10 +860,10 @@ function renderPyramid(snapshot: SimulationSnapshot): void {
   const pyramid = element('#pyramid');
   const foodWeb = appMode === 'free' && simulation.getActiveSpecies().includes('fox');
   element('.learning-card li').innerHTML = foodWeb
-    ? '기존 먹이사슬에 <b>붉은여우의 두 먹이 연결</b>을 더한 단순한 먹이그물입니다. 실제 식단 전체를 재현하지 않습니다.'
-    : '학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했습니다. 실제 생태계는 대부분 먹이그물입니다.';
+    ? '기존 먹이사슬에 <b>붉은여우의 두 먹이 연결</b>을 더한 단순한 먹이그물이에요. 실제 식단 전체를 재현하지 않아요.'
+    : '학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했어요. 실제 생태계는 대부분 먹이그물이에요.';
   element('.rule-content li:nth-child(3)').innerHTML = foodWeb
-    ? '<b>늑대·붉은여우 행동</b><span>살아 있는 여우가 있으면 매 step 순서를 추첨합니다. 여우는 이용 가능한 토끼와 식물성 먹이 중 하나를 선택합니다. 사냥에 실패하면 그 step의 섭식을 마칩니다.</span>'
+    ? '<b>늑대·붉은여우 행동</b><span>살아 있는 여우가 있으면 매 step 순서를 추첨해요. 여우는 이용 가능한 토끼와 식물성 먹이 중 하나를 선택해요. 사냥에 실패하면 그 step의 섭식을 마쳐요.</span>'
     : '<b>늑대 행동</b><span>토끼 탐색·사냥·번식·사망</span>';
   const title = foodWeb ? '실시간 영양 구조' : '실시간 생태 피라미드';
   element('.pyramid-toolbar h2').textContent = title;
@@ -896,7 +896,7 @@ function renderPyramid(snapshot: SimulationSnapshot): void {
   } else {
     if (!document.querySelector('#pyramid-note')) {
       pyramid.insertAdjacentHTML('afterend', `<p class="pyramid-note" id="pyramid-note"></p>
-        <details class="pyramid-help"><summary>척도와 단위 안내</summary><p>소비자는 실제 개체수이며 식생은 모든 칸의 성장 단계 합입니다. 막대 폭은 제곱근 척도와 최소 가시 폭을 적용합니다. 에너지 흐름은 최근 20 step의 실제 섭식 전달량을 경과 step으로 나눈 모델 에너지/step이며 실제 Joule이 아닙니다.</p></details><p class="chain-summary" id="chain-summary"></p>`);
+        <details class="pyramid-help"><summary>척도와 단위 안내</summary><p>소비자는 실제 개체수이며 식생은 모든 칸의 성장 단계 합이에요. 막대 폭은 제곱근 척도와 최소 가시 폭을 적용해요. 에너지 흐름은 최근 20 step의 실제 섭식 전달량을 경과 step으로 나눈 모델 에너지/step이며 실제 Joule이 아니에요.</p></details><p class="chain-summary" id="chain-summary"></p>`);
     }
     pyramid.setAttribute('aria-describedby', 'pyramid-note');
     element('#pyramid-note').textContent = pyramidNote;
@@ -970,7 +970,7 @@ function setRunning(nextRunning: boolean): void {
     ? '실행 중'
     : appMode === 'apex' && apexSession.getState().phase === 'over'
       ? '도전 종료'
-      : simulation.getSnapshot().step === 0 ? '준비됨' : '일시정지';
+      : simulation.getSnapshot().step === 0 ? '시작 전' : '일시정지';
   lastAnimationTime = performance.now();
   accumulatedTime = 0;
   updateControlAvailability();
@@ -1051,7 +1051,7 @@ function finishApexChallenge(): void {
     bestResult = result.isNewBest ? personalBestFeedback(record.score, result.previousBest) : null;
     bestEmphasisStartedAt = result.isNewBest ? performance.now() : -Infinity;
   } catch {
-    challengeMessage = '이 브라우저에서는 내 최고 기록을 저장할 수 없습니다.';
+    challengeMessage = '최고 기록을 저장하지 못했어요. 브라우저에서 이 사이트의 데이터 저장을 허용해 주세요.';
     bestResult = null;
   }
 }
@@ -1081,7 +1081,7 @@ function beginApexChallenge(parameterSource: SimulationParameters = parameters):
   if (started) toggleParameters(false);
   if (!started) {
     const missing = apexSession.getState().levelStatus.filter((level) => !level.present).map((level) => level.label).join(', ');
-    challengeMessage = `도전을 시작하려면 모든 영양 단계가 존재해야 합니다. 확인: ${missing}`;
+    challengeMessage = `모든 영양 단계가 있어야 도전할 수 있어요. ${missing}의 시작 수를 확인해 주세요.`;
   }
   setRunning(started);
   updateStructuralUi();
@@ -1105,7 +1105,7 @@ function returnToApexSetup(parameterSource: SimulationParameters = parameters): 
 function switchMode(nextMode: AppMode): void {
   if (nextMode === appMode) return;
   if (appMode === 'apex' && apexSession.getState().phase === 'active') {
-    const confirmed = window.confirm('현재 도전을 포기하고 자유 탐구로 돌아갈까요? 이 기록은 내 최고 기록에 저장되지 않습니다.');
+    const confirmed = window.confirm('도전을 그만두고 자유 탐구로 돌아갈까요? 이번 기록은 내 최고 기록으로 남지 않아요.');
     if (!confirmed) return;
   }
   setRunning(false);
@@ -1141,7 +1141,7 @@ function updateInterventionDialog(): void {
   input.disabled = !introducing || limit === 0;
   element('#introduction-field').hidden = !introducing;
   element('#introduction-limit').hidden = !introducing;
-  element('#introduction-limit').textContent = limit === 0 ? '도입할 빈 칸이 없습니다.' : `한 번에 1–${limit}마리 도입 가능 · 빈 칸에 배치`;
+  element('#introduction-limit').textContent = limit === 0 ? '빈칸이 생기면 개체를 넣을 수 있어요.' : `한 번에 1–${limit}마리 도입 가능 · 빈 칸에 배치`;
   element<HTMLButtonElement>('#decrease-introduction').disabled = !Number.isInteger(amount) || amount <= 1;
   element<HTMLButtonElement>('#increase-introduction').disabled = !Number.isInteger(amount) || amount >= limit;
   const count = (simulation.getSnapshot().agents[species]?.length ?? 0);
@@ -1155,7 +1155,7 @@ function updateInterventionDialog(): void {
   element('#removal-controls').hidden = introducing;
   element('#removal-population').textContent = `${count.toLocaleString('ko-KR')}마리`;
   element('#removal-preview').textContent = count === 0 ? '0마리' : validRemoval ? `${(count - removalAmount).toLocaleString('ko-KR')}마리` : '—';
-  element('#removal-validation').textContent = count === 0 ? '제거할 개체가 없습니다.' : validRemoval ? '' : `1–${count} 사이의 정수를 입력하세요.`;
+  element('#removal-validation').textContent = count === 0 ? '제거할 개체가 없어요. 다른 종을 골라 주세요.' : validRemoval ? '' : `1–${count} 사이의 정수를 입력하세요.`;
   element<HTMLButtonElement>('#decrease-removal').disabled = introducing || !validRemoval || removalAmount <= 1;
   element<HTMLButtonElement>('#increase-removal').disabled = introducing || !validRemoval || removalAmount >= count;
   const range = element<HTMLInputElement>('#removal-range');
@@ -1170,10 +1170,10 @@ function updateInterventionDialog(): void {
     button.setAttribute('aria-pressed', String(validRemoval && removalAmount === removalPresetAmount(count, Number(button.dataset.removalFraction))));
   });
   element('#intervention-title').textContent = `${SPECIES_LABELS[species]} ${introducing ? '도입' : '개체 제거'}`;
-  element('#intervention-copy').textContent = introducing ? '현재 생태계에 새 개체를 넣습니다. 확인 후에는 일시정지를 유지합니다.' : '현재 개체군에서 무작위로 실험적 제거를 합니다. 확인 후에는 일시정지를 유지합니다.';
+  element('#intervention-copy').textContent = introducing ? '개체를 넣은 뒤에도 생태계는 멈춰 있어요.' : '개체를 무작위로 골라 제거해요. 제거한 뒤에도 생태계는 멈춰 있어요.';
   const prey = speciesConfigs(simulation.getParameters())[species].preyType;
   const noPrey = introducing && prey !== 'vegetation' && (simulation.getSnapshot().agents[prey]?.length ?? 0) === 0;
-  element('#intervention-warning').textContent = noPrey ? `현재 주요 먹이인 ${SPECIES_LABELS[prey as Species]}가 없습니다. 도입 후 먹이 부족의 영향을 받을 수 있습니다.` : '';
+  element('#intervention-warning').textContent = noPrey ? `현재 주요 먹이인 ${SPECIES_LABELS[prey as Species]}가 없어요. 도입 후 먹이 부족의 영향을 받을 수 있어요.` : '';
   const confirm = element<HTMLButtonElement>('#confirm-intervention');
   confirm.textContent = introducing ? `${Number.isInteger(amount) && amount > 0 ? amount : ''}마리 도입`
     : `${SPECIES_LABELS[species]} ${validRemoval ? removalAmount === count ? '전체 제거' : `${removalAmount.toLocaleString('ko-KR')}마리 제거` : '개체 제거'}`;
@@ -1271,7 +1271,7 @@ function applyParameterDraft(): void {
     return;
   }
   if (result.status !== 'apply') {
-    parameterDraftError = result.status === 'invalid' ? result.message ?? '설정을 확인하세요.' : result.status === 'locked' ? '도전 진행 중에는 설정을 변경할 수 없습니다.' : '';
+    parameterDraftError = result.status === 'invalid' ? result.message ?? '설정을 확인하세요.' : result.status === 'locked' ? '도전이 끝나면 조건을 바꿀 수 있어요.' : '';
     updateControlAvailability(); return;
   }
   parameters = { ...result.parameters };
@@ -1342,7 +1342,7 @@ function handleChallengeAction(event: MouseEvent): void {
     if (snapshot) beginApexChallenge({ ...snapshot });
   }
   if (action === 'abort') {
-    const confirmed = window.confirm('현재 도전을 중단할까요? 이 기록은 내 최고 기록에 저장되지 않습니다.');
+    const confirmed = window.confirm('현재 도전을 중단할까요? 이번 기록은 내 최고 기록으로 남지 않아요.');
     if (confirmed) returnToApexSetup(parameters);
   }
 }
@@ -1404,7 +1404,7 @@ resetButton.addEventListener('click', () => {
     return;
   }
   if (apexSession.getState().phase === 'active') {
-    const confirmed = window.confirm('현재 도전을 포기하고 초기화할까요? 이 기록은 내 최고 기록에 저장되지 않습니다.');
+    const confirmed = window.confirm('도전을 그만두고 처음으로 돌아갈까요? 이번 기록은 내 최고 기록으로 남지 않아요.');
     if (!confirmed) return;
   }
   const snapshot = apexSession.getState().parameterSnapshot;

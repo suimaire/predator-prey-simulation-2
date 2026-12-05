@@ -67,7 +67,7 @@ test('branding stays in the banner and the single mode group belongs to the fore
   const markup = context.app.innerHTML as string;
   const banner = markup.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
   assert.ok(banner);
-  for (const label of ['토끼와 늑대 숲 생태계', '과학 수업 포털', '탐구 02', '통합과학2']) assert.ok(banner.includes(label));
+  for (const label of ['토끼와 늑대 숲 생태계', '수업 자료실', '탐구 02', '통합과학2']) assert.ok(banner.includes(label));
   assert.doesNotMatch(banner, /현재 먹이 관계|header-chain|data-app-mode/);
   assert.doesNotMatch(markup, /class="mode-bar"|id="mode-summary"/);
   const forestHeader = [...markup.matchAll(/<header\b[^>]*>[\s\S]*?<\/header>/g)].map(match => match[0]).find(header => header.includes('id="forest-heading"'));

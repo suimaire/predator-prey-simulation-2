@@ -233,7 +233,7 @@ try {
   for (const selector of ['#removal-amount', '#removal-range', '#decrease-removal', '#increase-removal', '#confirm-intervention', '[data-removal-fraction="0.1"]']) {
     assert.equal(await page.locator(selector).isDisabled(), true);
   }
-  assert.match(await page.locator('#removal-validation').textContent(), /제거할 개체가 없습니다/);
+  assert.match(await page.locator('#removal-validation').textContent(), /제거할 개체가 없어요/);
   const emptyState = await read();
   await page.locator('#intervention-form').dispatchEvent('submit'); assert.deepEqual(await read(), emptyState);
   await page.keyboard.press('Escape'); await page.locator('#intervention-dialog').waitFor({ state: 'hidden' });
