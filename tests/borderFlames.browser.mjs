@@ -160,7 +160,7 @@ try {
     const sizeMetrics = await measureFlames();
     assert.ok(sizeMetrics.min >= 0 && sizeMetrics.max <= (width <= 600 ? 14.32 : 22.02), 'resize keeps the full contour outside the content');
     assert.ok(await page.evaluate(() => {
-      const selectors = ['.board-card', '.board-heading', '.mode-switch', '.population-hud', '.canvas-frame', '.board-footnote'];
+      const selectors = ['.board-card', '.board-heading', '.mode-switch', '.population-hud', '.canvas-frame'];
       const boxes = () => selectors.map(s => JSON.stringify(document.querySelector(s).getBoundingClientRect()));
       const before = boxes(), layer = document.querySelector('.apex-panel-heat'); layer.hidden = true;
       const unchanged = JSON.stringify(boxes()) === JSON.stringify(before); layer.hidden = false; return unchanged;
@@ -262,7 +262,7 @@ try {
   const pausedStep = await page.locator('#step-value').textContent(); await page.waitForTimeout(150);
   assert.equal(await page.locator('#step-value').textContent(), pausedStep);
   await page.locator('#reset-button').click(); assert.equal(await page.locator('#step-value').textContent(), '000');
-  await page.locator('#toggle-graph').click();
+  assert.equal(await page.locator('#toggle-graph, .board-footnote').count(), 0);
   assert.equal((await inspect()).phase, 'idle');
   await choose('free');
   const lifecycle = await page.evaluate(async () => {

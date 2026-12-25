@@ -5,7 +5,6 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { BOARD_TAB_MARKUP } from '../src/leaderboardView.ts';
 import { simulationControlsMarkup } from '../src/simulationControls.ts';
-import { SERIES_COLORS } from '../src/charts.ts';
 import { APEX_CHALLENGE_CONFIG, ApexChallengeSession, apexParameters } from '../src/challenge.ts';
 import { RUNTIME_SPECIES, DEFAULT_PARAMETERS, ForestSimulation, SPECIES_LABELS, activeSpecies, validateParameters } from '../src/model.ts';
 
@@ -45,11 +44,11 @@ function setup() {
   const parameters = { ...DEFAULT_PARAMETERS, seed: 'navigation-test', initialRabbits: 72 };
   const context = vm.createContext({
     RUNTIME_SPECIES, DEFAULT_PARAMETERS, APEX_CHALLENGE_CONFIG, BOARD_TAB_MARKUP, BOARD_GROUPS: [], simulationControlsMarkup,
-    ForestSimulation, SPECIES_LABELS, SERIES_COLORS, activeSpecies, apexParameters, validateParameters,
+    ForestSimulation, SPECIES_LABELS, activeSpecies, apexParameters, validateParameters,
     app: { innerHTML: '' }, initialFreeParameters: parameters, parameters, appMode: 'free',
     freeParameters: parameters, apexDesignParameters: apexParameters(parameters), hasApexDesign: false,
     simulation: new ForestSimulation(parameters), apexSession: new ApexChallengeSession(),
-    leaderboardStatusPhase: 'disabled', visibleSeries: new Set(['forest', 'rabbit', 'wolf']),
+    leaderboardStatusPhase: 'disabled',
     shell: { classList: { toggle() {} } }, element,
     document: { querySelectorAll: (selector: string) => selector === '[data-app-mode]' ? buttons : [] },
     window: { confirm: () => context.confirmed }, confirmed: false,
@@ -70,6 +69,12 @@ test('branding stays in the banner and the single mode group belongs to the fore
   for (const label of ['토끼와 늑대 숲 생태계', '과학 수업 포털', '탐구 02', '통합과학2']) assert.ok(banner.includes(label));
   assert.doesNotMatch(banner, /현재 먹이 관계|header-chain|data-app-mode/);
   assert.doesNotMatch(markup, /class="mode-bar"|id="mode-summary"/);
+  assert.doesNotMatch(markup, /header-help|experiment-heading|board-footnote|challenge-description/);
+  assert.doesNotMatch(markup, /graph-card|toggle-graph|population-chart|stat-grid|learning-card|rule-card/);
+  assert.doesNotMatch(source.text, /pyramid-note|pyramid-help|chain-summary/);
+  for (const id of ['toggle-parameters', 'run-button', 'speed-control', 'pyramid', 'intervention-card']) {
+    assert.ok(markup.includes('id="' + id + '"'), id);
+  }
   const forestHeader = [...markup.matchAll(/<header\b[^>]*>[\s\S]*?<\/header>/g)].map(match => match[0]).find(header => header.includes('id="forest-heading"'));
   assert.ok(forestHeader);
   assert.match(forestHeader, /role="group" aria-label="모드 선택"/);
@@ -87,7 +92,7 @@ test('the existing clicks update active state and restore free settings after an
   assert.equal(context.appMode, 'apex');
   assert.equal(context.parameters.seed, String(APEX_CHALLENGE_CONFIG.seed));
   assert.equal(context.parameters.foodChainDepth, 4);
-  assert.equal(element('#experiment-heading').hidden, true);
+  assert.equal(element('#simulation-console').attributes.get('aria-label'), 'Challenge Console');
   assert.deepEqual(buttons.map(button => button.attributes.get('aria-pressed')), ['false', 'true']);
   const simulation = context.simulation;
   buttons[1].click();
@@ -95,7 +100,7 @@ test('the existing clicks update active state and restore free settings after an
   buttons[0].click();
   assert.equal(context.appMode, 'free');
   assert.deepEqual({ ...context.parameters }, freeParameters);
-  assert.equal(element('#experiment-heading').hidden, false);
+  assert.equal(element('#simulation-console').attributes.get('aria-label'), 'Experiment Console');
   assert.deepEqual(buttons.map(button => button.attributes.get('aria-pressed')), ['true', 'false']);
 });
 

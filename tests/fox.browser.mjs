@@ -27,7 +27,7 @@ async function remove(species,fraction) {
 }
 async function runSteps(n) {await page.locator('#run-button').click();await tick(n*25+5);await page.locator('#pause-button').click();}
 const geometry=()=>page.evaluate(()=>{
-  const selectors=['#intervention-card','.hud-readings','.pyramid-card','#graph-legend'];
+  const selectors=['#intervention-card','.hud-readings','.pyramid-card','#board-legend'];
   const overflow=selectors.filter(selector=>{const e=document.querySelector(selector);return e.scrollWidth>e.clientWidth+1;});
   const buttons=[...document.querySelectorAll('#intervention-card button')].map(e=>e.getBoundingClientRect());
   return {pageOverflow:document.documentElement.scrollWidth>innerWidth,overflow,
@@ -40,7 +40,7 @@ try {
   await page.locator('#seed-input').fill('FOX-CAL-001');await page.locator('#apply-parameters').click();
   await page.locator('#speed-control').fill('40'); const initial=await read();
   assert.equal(await page.locator('.pyramid-toolbar h2').textContent(),'실시간 생태 피라미드');
-  assert.equal(await page.locator('[data-series=fox]').count(),0);
+  assert.equal(await page.locator('[data-population=fox]').count(),0);
   // Required running introduction after hundreds of real logical steps.
   await page.locator('#run-button').click();await tick(12500);await page.locator('[data-introduce=fox]').focus();await page.keyboard.press('Enter');
   const paused=await read();assert.ok(paused.snapshot.step>=490);await tick(500);assert.deepEqual(await read(),paused);
@@ -50,9 +50,9 @@ try {
   assert.deepEqual(introduced.snapshot.rabbits,paused.snapshot.rabbits);assert.deepEqual(introduced.snapshot.wolves,paused.snapshot.wolves);
   assert.deepEqual(introduced.history.slice(0,paused.history.length),paused.history);await tick(200);assert.deepEqual(await read(),introduced);
   assert.equal(await page.locator('.pyramid-toolbar h2').textContent(),'실시간 영양 구조');
-  assert.equal(await page.locator('[data-series=fox]').getAttribute('aria-pressed'),'true');
-  assert.match(await page.locator('#population-chart').getAttribute('title'),/붉은여우 \+4/);
-  results.push({scenario:'running Step 500 introduction preserves state, pause and history; food web and graph appear',passed:true});
+  assert.equal(await page.locator('[data-population=fox] b').textContent(),'4');
+  assert.match(await page.locator('#experiment-log').textContent(),/붉은여우 \+4/);
+  results.push({scenario:'running Step 500 introduction preserves state, pause and history; food web and experiment log update',passed:true});
   await page.locator('#reset-button').click();assert.deepEqual(await read(),initial);
   // Observe an unmodified trajectory: UI diet is rolling transferred energy,
   // not the source-choice constant. Record trends without forcing their sign.
@@ -81,7 +81,7 @@ try {
   const diet=(await food()).diet; assert.ok(diet.rabbitEnergy+diet.plantEnergy>0);
   await page.locator('[data-pyramid-mode=energy]').click();
   assert.match(await page.locator('.fox-energy').textContent(),/토끼 → 붉은여우/);assert.match(await page.locator('.fox-energy').textContent(),/식물성 먹이 → 붉은여우/);
-  await page.locator('[data-series=fox]').click();assert.equal(await page.locator('[data-series=fox]').getAttribute('aria-pressed'),'false');await page.locator('[data-series=fox]').click();
+  assert.equal(await page.locator('[data-population=fox] b').textContent(),String((await read()).snapshot.agents.fox.length));
   results.push({scenario:'rabbit/wolf 50%, wolf full, fox partial/full/reintroduce, wolf reintroduce, actual diet and energy flows',passed:true,diet});
   // Keyboard cancellation restores the running state and focus; confirmation stays paused.
   for(const running of [false,true]) {
@@ -123,7 +123,7 @@ try {
   assert.equal(await page.locator('.pyramid-toolbar h2').textContent(),'실시간 생태 피라미드');
   await page.locator('[data-app-mode=apex]').click();
   assert.equal(await page.locator('[data-introduce=fox]').isVisible(),false);assert.equal(await page.locator('#intervention-species option[value=fox]').count(),0);
-  assert.equal(await page.locator('.fox-card').count(),0);assert.equal(await page.locator('[data-series=fox]').count(),0);
+  assert.equal(await page.locator('.fox-card').count(),0);assert.equal(await page.locator('[data-population=fox]').count(),0);
   const apex=await read();await page.locator('[data-introduce=fox]').dispatchEvent('click');assert.deepEqual(await read(),apex);
   await page.locator('[data-challenge-action=start]').click();await tick(4000);
   assert.equal((await read()).snapshot.step,44);assert.equal(await page.locator('.challenge-score > strong').textContent(),'43');

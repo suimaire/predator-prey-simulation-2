@@ -105,10 +105,7 @@ try {
   await page.locator('#run-button').click(); await tick(1000); await page.locator('#pause-button').click();
   const slowAdvance = (await read()).snapshot.step - fastStep;
   assert.ok(slowAdvance >= 1 && slowAdvance <= 2);
-  await page.locator('#toggle-graph').click(); await tick(250);
-  assert.equal(await page.locator('#graph-card').isVisible(), false);
-  await page.locator('#toggle-graph').click(); await tick(250);
-  assert.equal(await page.locator('#graph-card').isVisible(), true);
+  assert.equal(await page.locator('#toggle-graph, #graph-card, .lower-grid, .rule-card').count(), 0);
   await page.locator('#reset-button').click();
   assert.equal((await read()).snapshot.step, 0);
   assert.deepEqual(await events(), []);
@@ -129,7 +126,7 @@ try {
   assert.equal((await events()).some(event => event.kind === 'extinction' && event.species === 'fox'), false);
   await introduce('fox', 2);
   assert.match((await rows())[0], /Step 1.*붉은여우 \+2 재도입/u);
-  assert.match(await page.locator('#population-chart').getAttribute('title'), /붉은여우 \+2/u);
+  assert.match(await page.locator('#experiment-log').textContent(), /붉은여우 \+2/u);
   assert.equal((await read()).snapshot.interventions.length, 4);
 
   // Each mode round trip must move the same control nodes and mount only its cards.
@@ -184,7 +181,7 @@ try {
     const zero = history.findIndex((metric, index) => metric.step === last.step && metric.fox === 0 && (history[index - 1]?.fox ?? 0) > 0);
     assert.ok(zero > 0, 'extinction carries the exact positive-to-zero step');
     assert.match((await rows())[0], new RegExp(`Step ${last.step}.*붉은여우 멸종`));
-    assert.equal((await read()).snapshot.interventions.length, cycle + 1, 'no extinction graph marker');
+    assert.equal((await read()).snapshot.interventions.length, cycle + 1, 'natural extinction is not an intervention');
   }
   assert.match((await rows())[1], /붉은여우 \+1 재도입/u);
   for (let i = 0; i < 7; i++) { await introduce('rabbit', 2); await remove('rabbit'); }
@@ -219,8 +216,8 @@ try {
   assert.deepEqual((await read()).snapshot.interventions, []);
   assert.equal(await page.locator('#experiment-log li').count(), 0);
   assert.match(await page.locator('#experiment-log').textContent(), /아직 기록된 사건이 없습니다/u);
-  assert.equal(await page.locator('#population-chart').getAttribute('title'), '');
+  assert.equal(await page.locator('#recent-intervention').textContent(), '최근 개입 없음');
   assert.deepEqual(errors, []);
   await writeFile(`${output}results.json`, JSON.stringify({ geometry, nutrition, initialRankingMounts: [], freeRankingNodes: await page.locator('.leaderboard-summary, #leaderboard-dialog, #leaderboard-panel').count(), errors }, null, 2));
-  console.log('Experiment workspace passed: controls, mode round trips, intervention log, repeated natural extinction, graph markers, reset, scrolling, 5 viewport sizes.');
+  console.log('Experiment workspace passed: controls, mode round trips, intervention log, repeated natural extinction, reset, scrolling, 5 viewport sizes.');
 } finally { await browser.close(); }

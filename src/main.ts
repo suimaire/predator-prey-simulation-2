@@ -4,11 +4,10 @@ import { simulationControlsMarkup, placeSimulationControls } from './simulationC
 import { ExperimentLog } from './experimentLog.ts';
 import { createModeEffects } from './modeEffects.ts';
 import { DialogController } from './dialog.ts';
-import { InterventionSession, groupInterventions, interventionLabel, removalPresetAmount } from './interventions.ts';
+import { InterventionSession, interventionLabel, removalPresetAmount } from './interventions.ts';
 import { ParameterDraft } from './parameterDraft.ts';
-import { drawPopulationChart, SERIES_COLORS, type ChartSeries } from './charts.ts';
+import { SERIES_COLORS } from './charts.ts';
 import {
-  APEX_CHALLENGE_CONFIG,
   ApexChallengeSession,
   apexParameters,
   challengeSettingsLocked,
@@ -48,7 +47,7 @@ import {
   type Intervention,
 } from './model.ts';
 import { createFreeExplorationSeed, createInitialFreeParameters } from './seed.ts';
-import { captureRemovalFeedback, personalBestFeedback, populationChange, populationComparison, populationFeedbackDeadline, removalEmphasis, REMOVAL_FEEDBACK_MS, REMOVAL_MARKER_MS, PERSONAL_BEST_FEEDBACK_MS, type PersonalBestFeedback, type RemovalFeedback } from './feedback.ts';
+import { captureRemovalFeedback, personalBestFeedback, populationChange, populationComparison, populationFeedbackDeadline, removalEmphasis, REMOVAL_FEEDBACK_MS, PERSONAL_BEST_FEEDBACK_MS, type PersonalBestFeedback, type RemovalFeedback } from './feedback.ts';
 
 type NumericParameterKey = Exclude<keyof SimulationParameters, 'toroidal' | 'seed' | 'foodChainDepth'>;
 type ParameterGroup = 'start' | 'forest' | 'rabbit' | 'wolf' | 'tertiary' | 'quaternary';
@@ -196,9 +195,7 @@ app.innerHTML = `
           <nav class="crumbs" aria-label="현재 위치"><a href="https://suimaire.github.io/">과학 수업 포털</a><span aria-hidden="true">/</span><span>통합과학2 · 탐구 02 영양 단계와 생태계 변화</span></nav>
           <h1>토끼와 늑대 숲 생태계</h1>
         </div>
-        <p class="header-help"><b>사용 방법</b> <b>실행</b>으로 시작하고, 칸을 누르면 그 칸의 상태가 보여요. 조건은 <b>생태계 설계</b>에서 바꿉니다.</p>
       </div>
-
     </header>
 
     <div class="lab-layout">
@@ -221,13 +218,11 @@ app.innerHTML = `
                 </div>
               </section>
               <div class="canvas-frame"><canvas id="forest-board" tabindex="0" aria-label="격자형 숲 생태계. 칸을 선택하면 상태를 확인할 수 있습니다."></canvas><div class="board-status" id="board-status"><span></span><b>준비됨</b></div><div class="cell-inspector" id="cell-inspector" hidden></div></div>
-              <div class="board-footnote"><span>칸을 클릭하거나 터치해 식생 단계와 개체 에너지를 확인하세요.</span><span><b>공간 규칙</b> 식생과 동물은 함께 존재 · 동물은 한 칸에 한 마리</span></div>
             </section>
           </div>
 
           <div class="simulation-sidebar">
             <aside class="simulation-console" aria-label="Experiment Console" id="simulation-console">
-              <div class="console-heading" id="experiment-heading"><h2>자유 탐구</h2><p>조건을 정해 실행하고, 종을 넣거나 빼면서 생태계가 어떻게 바뀌는지 관찰하세요.</p></div>
               <section class="challenge-panel" id="challenge-panel" aria-live="polite" hidden></section>
               <button type="button" class="parameter-entry" id="toggle-parameters" aria-label="생태계 설계" aria-describedby="parameter-entry-hint" aria-haspopup="dialog" aria-controls="parameters-dialog" aria-expanded="false">
                 <span class="parameter-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></span>
@@ -257,29 +252,6 @@ app.innerHTML = `
             </aside>
           </div>
         </section>
-
-        <section class="support-grid" aria-label="도전 안내">              <div class="challenge-copy" id="challenge-description" hidden>
-                <h2>전체 먹이사슬을 가장 오래 유지하세요</h2>
-                <p>식생부터 4차 소비자까지 모든 영양 단계를 유지하는 조건을 탐색합니다. 도전을 시작하면 설정이 잠기며, 어느 한 단계라도 사라지는 순간 기록이 결정됩니다.</p>
-                <small>도전 시드 <b>${APEX_CHALLENGE_CONFIG.seed}</b> · ${APEX_CHALLENGE_CONFIG.simulationVersion} · 같은 조건과 시드에서는 같은 결과가 다시 나옵니다.</small>
-              </div>
-</section>
-        <section class="analysis-grid" aria-label="관찰과 분석">
-          <section class="graph-card" id="graph-card">
-            <div class="card-heading"><h2>개체군 변화</h2><span>단추를 누르면 그 선을 숨기거나 다시 보여 줍니다.</span></div>
-            <div class="graph-legend" id="graph-legend" aria-label="그래프 계열 표시 전환"></div>
-            <canvas id="population-chart" aria-label="시간에 따른 활성 영양 단계와 숲 밀도 그래프"></canvas>
-            <div class="graph-foot"><p><span>왼쪽 축: 소비자 개체 수</span><span>오른쪽 축: 숲 평균 밀도</span></p><div id="intervention-log"></div></div>
-          </section>
-        </section>
-
-
-        <section class="lower-grid">
-          <section class="statistics-card"><div class="card-heading"><h2>누적 통계</h2><span>이번 실험 처음부터</span></div><div class="stat-grid" id="stat-grid"></div></section>
-          <section class="learning-card"><div class="card-heading"><h2>모형의 가정과 한계</h2><span class="model-badge">확률적 모형</span></div><ul><li>학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했습니다. 실제 생태계는 대부분 먹이그물입니다.</li><li>영양 단계가 높을수록 이용 가능한 에너지가 제한되는 경향이 있습니다.</li><li><b>10%</b>는 보편 법칙이 아닌 교육적 대표값이며 실제 효율은 생태계와 종에 따라 다릅니다.</li><li>에너지는 실제 Joule 측정치가 아닌 <b>모델 내부 값</b>입니다.</li></ul><p class="model-limit">종 제거 뒤의 변화와 Apex Survival 점수는 실제 생태계의 안정성을 직접 측정하지 않으며, 이 단순화된 모형과 내가 고른 조건에서 나타난 결과입니다.</p></section>
-        </section>
-
-        <details class="rule-card"><summary><span><b>이 모델은 한 step을 어떻게 계산할까요?</b><small>행동 순서와 에너지 규칙 보기</small></span><i>⌄</i></summary><div class="rule-content"><ol><li><b>식생 성장</b><span>확률에 따라 한 단계 회복</span></li><li><b>토끼 행동</b><span>이동·식생 섭취·번식·사망</span></li><li><b>늑대 행동</b><span>토끼 탐색·사냥·번식·사망</span></li><li><b>상위 소비자</b><span>활성 단계별 동일 규칙 적용</span></li><li><b>기록</b><span>개체수·섭식 에너지·개입 저장</span></li></ol><p>한 번의 섭식에서 먹이의 가용 모델 에너지에 전달 효율을 정확히 한 번 적용합니다. 10%에서 기존 토끼·늑대의 획득량이 유지되며, 효율을 바꾸면 모든 영양 단계의 섭식 획득량이 같은 규칙으로 변합니다.</p></div></details>
       </main>
     </div>
 
@@ -349,13 +321,11 @@ function element<T extends HTMLElement>(selector: string, root: ParentNode = doc
 
 const shell = element<HTMLDivElement>('#app-shell');
 const board = element<HTMLCanvasElement>('#forest-board');
-const chart = element<HTMLCanvasElement>('#population-chart');
 const runButton = element<HTMLButtonElement>('#run-button');
 const pauseButton = element<HTMLButtonElement>('#pause-button');
 const stepButton = element<HTMLButtonElement>('#step-button');
 const resetButton = element<HTMLButtonElement>('#reset-button');
 const parameterToggle = element<HTMLButtonElement>('#toggle-parameters');
-const graphToggle = element<HTMLButtonElement>('#toggle-graph');
 const speedControl = element<HTMLInputElement>('#speed-control');
 const speedOutput = element<HTMLOutputElement>('#speed-output');
 const simulationToolbar = element<HTMLElement>('.sim-toolbar');
@@ -446,7 +416,6 @@ const removalFeedback = new Map<Species, RemovalFeedback>();
 const populationFeedbackUntil = new Map<Species, number>();
 let lastPopulationStep = -1;
 let removalNeedsRedraw = false;
-const visibleSeries = new Set<ChartSeries>(['forest', 'rabbit', 'wolf', 'tertiary', 'quaternary', 'fox']);
 
 const speciesClass: Record<Species, string> = { rabbit: 'rabbit', wolf: 'wolf', fox: 'fox', tertiary: 'tertiary', quaternary: 'quaternary' };
 
@@ -574,7 +543,6 @@ function formatSteps(value: number): string {
 
 function renderChallengePanel(): void {
   challengePanel.hidden = appMode !== 'apex';
-  element('#challenge-description').hidden = appMode !== 'apex';
   renderLeaderboardPanel();
   if (appMode !== 'apex') return;
   const state = apexSession.getState();
@@ -783,20 +751,9 @@ function updateStructuralUi(): void {
   const active = simulation.getActiveSpecies();
   shell.classList.toggle('apex-mode', appMode === 'apex');
   modeEffects.sync(appMode);
-  element('#experiment-heading').hidden = appMode === 'apex';
   element('#simulation-console').setAttribute('aria-label', appMode === 'apex' ? 'Challenge Console' : 'Experiment Console');
   document.querySelectorAll<HTMLButtonElement>('[data-app-mode]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.appMode === appMode)));
   element('#board-legend').innerHTML = `<span><i class="forest-key"></i>식생</span>${active.map((species) => `<span><canvas data-mini-icon="${species}" width="28" height="28"></canvas>${SPECIES_LABELS[species]}</span>`).join('')}`;
-  element('#graph-legend').innerHTML = (['forest', ...active] as ChartSeries[]).map((series) => {
-    const label = series === 'forest' ? '식생 %' : SPECIES_LABELS[series];
-    return `<button type="button" data-series="${series}" aria-pressed="${visibleSeries.has(series)}"><i style="--series:${SERIES_COLORS[series]}"></i>${label}</button>`;
-  }).join('');
-  document.querySelectorAll<HTMLButtonElement>('[data-series]').forEach((button) => button.addEventListener('click', () => {
-    const series = button.dataset.series as ChartSeries;
-    if (visibleSeries.has(series)) visibleSeries.delete(series); else visibleSeries.add(series);
-    button.setAttribute('aria-pressed', String(visibleSeries.has(series)));
-    render();
-  }));
   initializeIconCanvases();
   updateControlAvailability();
 }
@@ -859,18 +816,11 @@ function renderPyramid(snapshot: SimulationSnapshot): void {
   const metric = simulation.getHistory().at(-1);
   const pyramid = element('#pyramid');
   const foodWeb = appMode === 'free' && simulation.getActiveSpecies().includes('fox');
-  element('.learning-card li').innerHTML = foodWeb
-    ? '기존 먹이사슬에 <b>붉은여우의 두 먹이 연결</b>을 더한 단순한 먹이그물입니다. 실제 식단 전체를 재현하지 않습니다.'
-    : '학습을 위해 먹이 관계를 <b>직선형 먹이사슬</b>로 단순화했습니다. 실제 생태계는 대부분 먹이그물입니다.';
-  element('.rule-content li:nth-child(3)').innerHTML = foodWeb
-    ? '<b>늑대·붉은여우 행동</b><span>살아 있는 여우가 있으면 매 step 순서를 추첨합니다. 여우는 이용 가능한 토끼와 식물성 먹이 중 하나를 선택합니다. 사냥에 실패하면 그 step의 섭식을 마칩니다.</span>'
-    : '<b>늑대 행동</b><span>토끼 탐색·사냥·번식·사망</span>';
   const title = foodWeb ? '실시간 영양 구조' : '실시간 생태 피라미드';
   element('.pyramid-toolbar h2').textContent = title;
   element('.pyramid-card').setAttribute('aria-label', title);
   element('.pyramid-toolbar [role=group]').setAttribute('aria-label', foodWeb ? '영양 구조 표현 방식' : '피라미드 표현 방식');
   pyramid.classList.toggle('food-web', foodWeb);
-  let pyramidNote: string;
   if (pyramidMode === 'numbers') {
     const levels = [
       { id: 'vegetation', label: '식생', value: metric?.forestAbundance ?? 0, unit: '성장 단계 합', color: '#2f7b4c' },
@@ -878,7 +828,6 @@ function renderPyramid(snapshot: SimulationSnapshot): void {
     ].reverse();
     const maximum = Math.max(...levels.map((level) => level.value), 1);
     pyramid.innerHTML = levels.map((level) => `<div class="pyramid-level" title="${level.label}: ${level.value.toLocaleString()} ${level.unit}"><div style="width:${pyramidWidth(level.value, maximum)}%;--level:${level.color}"><span>${level.label}</span><b>${level.value.toLocaleString()}</b><small>${level.unit}</small></div></div>`).join('');
-    pyramidNote = '식생 = 성장 단계 합 · 막대 폭 = 제곱근 척도';
   } else {
     const flows = simulation.getEnergyFlow(20).filter(flow => flow.target !== 'fox').reverse();
     const maximum = Math.max(...flows.map((flow) => flow.rate), 1);
@@ -887,74 +836,24 @@ function renderPyramid(snapshot: SimulationSnapshot): void {
       const label = `${source} → ${SPECIES_LABELS[flow.target]}`;
       return `<div class="pyramid-level energy-level" title="최근 ${flow.window} step · ${label}: ${flow.rate.toFixed(1)} 모델 에너지/step"><div style="width:${pyramidWidth(flow.rate, maximum)}%;--level:${SERIES_COLORS[flow.target]}"><span>${label}</span><b>${flow.rate.toFixed(1)}</b><small>모델 에너지/step</small></div></div>`;
     }).join('');
-    pyramidNote = '최근 20 step 실제 전달량 / 경과 step · 모델 에너지/step · 폭 = 제곱근 척도';
   }
   if (foodWeb) {
     pyramid.innerHTML = foodWebMarkup(snapshot, simulation.getFoxDiet(), simulation.getEnergyFlow(20), pyramidMode, pyramid.innerHTML);
-    element('.pyramid-card').querySelectorAll('.pyramid-note, .pyramid-help, .chain-summary').forEach(description => description.remove());
-    pyramid.removeAttribute('aria-describedby');
-  } else {
-    if (!document.querySelector('#pyramid-note')) {
-      pyramid.insertAdjacentHTML('afterend', `<p class="pyramid-note" id="pyramid-note"></p>
-        <details class="pyramid-help"><summary>척도와 단위 안내</summary><p>소비자는 실제 개체수이며 식생은 모든 칸의 성장 단계 합입니다. 막대 폭은 제곱근 척도와 최소 가시 폭을 적용합니다. 에너지 흐름은 최근 20 step의 실제 섭식 전달량을 경과 step으로 나눈 모델 에너지/step이며 실제 Joule이 아닙니다.</p></details><p class="chain-summary" id="chain-summary"></p>`);
-    }
-    pyramid.setAttribute('aria-describedby', 'pyramid-note');
-    element('#pyramid-note').textContent = pyramidNote;
-    const observedParameters = simulation.getParameters();
-    element('#chain-summary').textContent = `활성 영양 단계 ${simulation.getActiveSpecies().length + 1} · 전달 효율 ${Math.round(observedParameters.transferEfficiency * 100)}%`;
   }
 }
 
-function renderStats(snapshot: SimulationSnapshot): void {
-  const stats = snapshot.stats;
-  const totalBirths = simulation.getActiveSpecies().reduce((sum, species) => sum + (stats.births[species] ?? 0), 0);
-  const totalDeaths = simulation.getActiveSpecies().reduce((sum, species) => sum + (stats.deaths[species] ?? 0), 0);
-  const totalHunts = simulation.getActiveSpecies().slice(1).reduce((sum, species) => sum + (stats.feedingEvents[species] ?? 0), 0) - (stats.foxPlantEaten ?? 0);
-  element('#stat-grid').innerHTML = `
-    <div><span>전체 출생</span><strong>${totalBirths}</strong></div>
-    <div><span>전체 자연사·피식</span><strong>${totalDeaths}</strong></div>
-    <div><span>동물 사냥 성공</span><strong>${totalHunts}</strong></div>
-    <div><span>${simulation.getActiveSpecies().includes('fox') ? '동물이 먹은 식생' : '토끼가 먹은 식생'}</span><strong>${stats.forestEaten} 단계</strong></div>
-    <div><span>기록된 생태계 개입</span><strong>${snapshot.interventions.length}</strong></div>`;
-}
-
 function renderInterventions(snapshot: SimulationSnapshot): void {
-  const firstStep = simulation.getHistory()[0]?.step ?? 0;
-  const groups = groupInterventions(snapshot.interventions, firstStep, snapshot.step);
-  const interventionMarkup = groups.map((group) => `<span style="--marker:${SERIES_COLORS[group.events[0].species]}">Step ${group.step.toLocaleString('ko-KR')} · ${group.events.map(interventionLabel).join(' · ')}</span>`).join('');
   const latest = snapshot.interventions.at(-1);
   element('#recent-intervention').textContent = latest
     ? `최근 개입: Step ${latest.step.toLocaleString('ko-KR')} · ${interventionLabel(latest)}` : '최근 개입 없음';
-  const state = apexSession.getState();
-  const collapseMarkup = appMode === 'apex' && state.collapseStep !== null
-    ? `<span class="collapse-log" title="t = ${state.collapseStep}: Apex 먹이사슬 붕괴">먹이사슬 붕괴 · t = ${state.collapseStep}</span>`
-    : '';
-  const completeMarkup = interventionMarkup + collapseMarkup;
-  element('#intervention-log').innerHTML = completeMarkup || '<span>생태계 개입 기록 없음</span>';
-}
-
-function drawChart(now = performance.now()): void {
-  drawPopulationChart(chart, {
-    history: simulation.getHistory(),
-    depth: parameters.foodChainDepth,
-    runtimeSpecies: simulation.getActiveSpecies(),
-    visibleSeries,
-    interventions: simulation.getInterventions(),
-    removalHighlights: [...removalFeedback.values()].map((feedback) => ({ ...feedback, emphasis: removalEmphasis(feedback, now, reducedMotion.matches, REMOVAL_MARKER_MS) })),
-    challengeCollapse: appMode === 'apex' && apexSession.getState().collapseStep !== null
-      ? { step: apexSession.getState().collapseStep!, label: `먹이사슬 붕괴 · t=${apexSession.getState().collapseStep}` }
-      : null,
-  });
 }
 
 function render(): void {
   const snapshot = simulation.getSnapshot();
   drawBoard(snapshot);
-  drawChart();
   element('#step-value').textContent = String(snapshot.step).padStart(3, '0');
   renderPopulationStrip(snapshot);
   renderPyramid(snapshot);
-  renderStats(snapshot);
   renderInterventions(snapshot);
   if (appMode === 'free') experimentLog.render(simulation.getEvents());
   renderChallengePanel();
@@ -1427,12 +1326,6 @@ function toggleParameters(force?: boolean, intent: ParameterIntent = 'edit', ope
 }
 parameterToggle.addEventListener('click', () => toggleParameters());
 element('.close-parameters').addEventListener('click', () => parametersDialog.close());
-graphToggle.addEventListener('click', () => {
-  const hidden = shell.classList.toggle('graph-hidden');
-  graphToggle.setAttribute('aria-pressed', String(!hidden));
-  window.setTimeout(render, 220);
-});
-
 board.addEventListener('pointerdown', (event) => {
   const snapshot = simulation.getSnapshot();
   const bounds = board.getBoundingClientRect();
@@ -1458,7 +1351,6 @@ board.addEventListener('keydown', (event) => {
 
 const resizeObserver = new ResizeObserver(() => render());
 resizeObserver.observe(board.parentElement!);
-resizeObserver.observe(chart.parentElement!);
 
 function animationLoop(time: number): void {
   const elapsed = Math.min(250, time - lastAnimationTime);
@@ -1482,12 +1374,11 @@ function animationLoop(time: number): void {
   }
   if (removalNeedsRedraw) {
     drawBoard(simulation.getSnapshot(), time);
-    drawChart(time);
     const effects = [...removalFeedback.values()];
     if (effects.some((feedback) => time - feedback.startedAt >= REMOVAL_FEEDBACK_MS && document.querySelector(`[data-population="${feedback.species}"]`)?.classList.contains('is-removal-feedback'))) {
       renderPopulationStrip(simulation.getSnapshot());
     }
-    removalNeedsRedraw = effects.some((feedback) => time - feedback.startedAt < REMOVAL_MARKER_MS);
+    removalNeedsRedraw = effects.some((feedback) => time - feedback.startedAt < REMOVAL_FEEDBACK_MS);
   }
   if (time - bestEmphasisStartedAt >= PERSONAL_BEST_FEEDBACK_MS) challengePanel.classList.remove('best-emphasis');
   requestAnimationFrame(animationLoop);

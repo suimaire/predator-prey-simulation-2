@@ -72,9 +72,9 @@ try {
   assert.equal(after.snapshot.tertiary.length, 3);
   await tick(1200); assert.deepEqual(await read(), after);
   assert.match(await page.locator('#pyramid').textContent(), /3차 소비자/);
-  assert.match(await page.locator('#population-chart').getAttribute('title'), /3차 소비자 \+3/);
+  assert.match(await page.locator('#experiment-log').textContent(), /3차 소비자 \+3/);
   assert.equal(await page.locator('#speed-control').inputValue(), '40');
-  await page.locator('#graph-card').scrollIntoViewIfNeeded(); await snapshot('introduced-graph-1440');
+  await page.locator('#experiment-log').scrollIntoViewIfNeeded(); await snapshot('introduced-log-1440');
   await page.locator('#run-button').click(); await tick(100);
   await page.locator('#open-removal').click(); await page.locator('#intervention-species').selectOption('tertiary');
   const beforeRemove = await read(); await tick(1000); assert.deepEqual(await read(), beforeRemove);
@@ -177,14 +177,14 @@ try {
   const survivorIds = new Set(partialAfter.snapshot.rabbits.map(agent => agent.id));
   assert.deepEqual(partialAfter.snapshot.rabbits, partialBefore.snapshot.rabbits.filter(agent => survivorIds.has(agent.id)));
   assert.match(await page.locator('#recent-intervention').textContent(), new RegExp(`토끼 −${defaultAmount}.*실험적 제거`));
-  assert.match(await page.locator('#population-chart').getAttribute('title'), new RegExp(`토끼 −${defaultAmount}`));
-  assert.match(await page.locator('#intervention-log').textContent(), new RegExp(`토끼 −${defaultAmount}`));
+  assert.match(await page.locator('#recent-intervention').textContent(), new RegExp(`토끼 −${defaultAmount}`));
+  assert.match(await page.locator('#experiment-log').textContent(), new RegExp(`토끼 −${defaultAmount}`));
   assert.equal(await page.locator('#speed-control').inputValue(), '40');
   assert.equal(await page.locator('[data-population=rabbit] b').textContent(), `${rabbitCount} → ${rabbitCount - defaultAmount}`);
   assert.equal(await page.locator('[data-population=rabbit] em').textContent(), `-${defaultAmount} ↓`);
   assert.match(await page.locator('[data-population=rabbit]').getAttribute('title'), /실험적 제거/);
   await tick(1000); assert.deepEqual(await read(), partialAfter);
-  await page.locator('#graph-card').scrollIntoViewIfNeeded(); await snapshot('partial-rabbit-graph-1440');
+  await page.locator('#experiment-log').scrollIntoViewIfNeeded(); await snapshot('partial-rabbit-log-1440');
   results.push({ scenario: 'partial rabbit removal preserves step, survivors, forest, statistics, history, speed and pause', passed: true,
     step: partialBefore.snapshot.step, before: rabbitCount, amount: defaultAmount, after: rabbitCount - defaultAmount });
 
@@ -328,11 +328,10 @@ try {
     assert.equal(await page.locator('[aria-controls]').evaluateAll(elements => elements.filter(e => !document.getElementById(e.getAttribute('aria-controls'))).length), 0);
     results.push({ viewport: [width, height], ...removalBounds, ...controlBounds });
   }
-  // Check chart show/hide and runtime legend toggles still work after resize.
-  await introduce('tertiary', 3); await page.locator('[data-series=tertiary]').click();
-  assert.equal(await page.locator('[data-series=tertiary]').getAttribute('aria-pressed'), 'false');
-  await page.locator('#toggle-graph').click(); assert.equal(await page.locator('#graph-card').isVisible(), false);
-  await page.locator('#toggle-graph').click(); await tick(300); assert.equal(await page.locator('#graph-card').isVisible(), true);
+  // Check the runtime population and board legend after resize.
+  await introduce('tertiary', 3);
+  assert.match(await page.locator('#board-legend').textContent(), /3차 소비자/);
+  assert.equal(await page.locator('[data-population=tertiary]').count(), 1);
   assert.deepEqual(errors, []); assert.equal(externalWrites, 0);
   await writeFile(`${output}results.json`, JSON.stringify({ results, errors, externalWrites }, null, 2));
   console.log(JSON.stringify({ results, errors, externalWrites }, null, 2));

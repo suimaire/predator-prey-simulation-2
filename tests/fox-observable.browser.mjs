@@ -49,7 +49,7 @@ try {
     assert.equal(await page.locator('#introduction-amount').inputValue(), '4');
     await page.locator('#confirm-intervention').click();
     await page.locator('#intervention-dialog').waitFor({ state: 'hidden' });
-    assert.match(await page.locator('#population-chart').getAttribute('title'), /붉은여우 \+4/);
+    assert.match(await page.locator('#experiment-log').textContent(), /붉은여우 \+4/);
     const started = await page.evaluate(() => performance.now());
     await page.locator('#run-button').click();
     const samples = [];
